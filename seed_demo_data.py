@@ -1,15 +1,15 @@
 from uuid import uuid4
-from shapely.geometry import Point
 from geoalchemy2.shape import from_shape
+from shapely.geometry import Point
 
-from database import SessionLocal, Base, engine
-from backend.models.hospital import Hospital
+from backend.database import Base, SessionLocal, engine
 from backend.models.ambulance import Ambulance
+from backend.models.hospital import Hospital
 
 Base.metadata.create_all(bind=engine)
 
 
-def seed():
+def seed() -> None:
     db = SessionLocal()
     try:
         if db.query(Hospital).count() == 0:
