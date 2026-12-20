@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+pyvenv.cfg
+.env
+
+# Node / Vite
+node_modules/
+dist/
